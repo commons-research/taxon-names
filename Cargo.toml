@@ -1,0 +1,19 @@
+[package]
+name = "taxon-names"
+version = "0.1.0"
+edition = "2024"
+description = "Decides which Wikidata taxon a scientific name denotes"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/commons-research/taxon-names"
+keywords = ["taxonomy", "wikidata", "nomenclature"]
+categories = ["science"]
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+[dev-dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
