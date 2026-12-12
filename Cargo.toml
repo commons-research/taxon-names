@@ -14,6 +14,10 @@ pedantic = { level = "warn", priority = -1 }
 allow_attributes = "deny"
 allow_attributes_without_reason = "deny"
 
+[dependencies]
+serde_json = "1.0.157"
+wikidata-lookup = { git = "https://github.com/commons-research/wikidata-lookup", branch = "main" }
+
 [dev-dependencies]
 serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.2.3"

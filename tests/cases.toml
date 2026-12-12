@@ -1,3 +1,5 @@
+# Real items carry facts read from query.wikidata.org on 2026-12-12, invented items say so in `row`.
+
 [[spelling]]
 name = "Quercus robur"
 spellings = ["Quercus robur"]
@@ -41,3 +43,233 @@ spellings = ["élan vital", "Élan vital"]
 [[spelling]]
 name = "   "
 spellings = [""]
+
+[[name]]
+row = "written spelling matches one item"
+name = "Quercus robur"
+rank = "requested"
+properties = ["P846", "P10585", "P9157", "P685"]
+found = [
+    { spelling = "Quercus robur", item = "Q165145", ranks = ["species"], identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"], P9157 = ["239659"], P685 = ["38942"] } },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+taxon_rank = "species"
+identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"], P9157 = ["239659"], P685 = ["38942"] }
+
+[[name]]
+row = "lower-case name matches through the capitalised spelling"
+name = "quercus robur"
+rank = "requested"
+properties = ["P846", "P10585"]
+found = [
+    { spelling = "Quercus robur", item = "Q165145", ranks = ["species"], identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] } },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+taxon_rank = "species"
+identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] }
+
+[[name]]
+row = "one P225 name on two items is ambiguous"
+name = "Morus"
+rank = "requested"
+properties = ["P10585"]
+found = [
+    { spelling = "Morus", item = "Q44789", ranks = ["genus"], identifiers = { P10585 = ["5VCQ"] } },
+    { spelling = "Morus", item = "Q1651414", ranks = ["genus"], identifiers = { P10585 = ["5VCR"] } },
+]
+answer = "ambiguous"
+candidates = ["Q44789", "Q1651414"]
+
+[[name]]
+row = "the two spellings match different items, which is ambiguous (Q99999999 invented)"
+name = "Biscutella Laevigata"
+rank = "requested"
+properties = []
+found = [
+    { spelling = "Biscutella Laevigata", item = "Q99999999" },
+    { spelling = "Biscutella laevigata", item = "Q384640", ranks = ["species"] },
+]
+answer = "ambiguous"
+candidates = ["Q384640", "Q99999999"]
+
+[[name]]
+row = "both spellings match the same item, whose name is the smaller spelling in byte order (lower-case P225 invented)"
+name = "biscutella laevigata"
+rank = "requested"
+properties = []
+found = [
+    { spelling = "biscutella laevigata", item = "Q384640", ranks = ["species"] },
+    { spelling = "Biscutella laevigata", item = "Q384640", ranks = ["species"] },
+]
+answer = "matched"
+item = "Q384640"
+taxon_name = "Biscutella laevigata"
+taxon_rank = "species"
+identifiers = {}
+
+[[name]]
+row = "no spelling matches an item"
+name = "Ratus norvegicus"
+rank = "requested"
+properties = ["P846"]
+found = []
+answer = "unmatched"
+
+[[name]]
+row = "spaces stay as written, so a doubled space finds nothing"
+name = "Biscutella  Laevigata"
+rank = "requested"
+properties = []
+found = []
+answer = "unmatched"
+
+[[name]]
+row = "two English rank labels give no rank (second label invented)"
+name = "Quercus robur"
+rank = "requested"
+properties = []
+found = [
+    { spelling = "Quercus robur", item = "Q165145", ranks = ["species", "nothospecies"] },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+identifiers = {}
+
+[[name]]
+row = "an item without a rank label gives no rank"
+name = "Quercus robur"
+rank = "requested"
+properties = []
+found = [
+    { spelling = "Quercus robur", item = "Q165145" },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+identifiers = {}
+
+[[name]]
+row = "a program that omits the rank gets none"
+name = "Quercus robur"
+rank = "omitted"
+properties = []
+found = [
+    { spelling = "Quercus robur", item = "Q165145", ranks = ["species"] },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+identifiers = {}
+
+[[name]]
+row = "several Catalogue of Life IDs still match and every value is kept (second ID invented)"
+name = "Quercus robur"
+rank = "omitted"
+properties = ["P10585"]
+found = [
+    { spelling = "Quercus robur", item = "Q165145", identifiers = { P10585 = ["4R5YN", "4R5YP"] } },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+identifiers = { P10585 = ["4R5YN", "4R5YP"] }
+
+[[name]]
+row = "every value of a requested property is kept"
+name = "Pseudomonas"
+rank = "omitted"
+properties = ["P3151"]
+found = [
+    { spelling = "Pseudomonas", item = "Q131143", identifiers = { P3151 = ["337407", "343298", "383886", "383887"] } },
+]
+answer = "matched"
+item = "Q131143"
+taxon_name = "Pseudomonas"
+identifiers = { P3151 = ["337407", "343298", "383886", "383887"] }
+
+[[name]]
+row = "only the requested properties are returned"
+name = "Quercus robur"
+rank = "omitted"
+properties = ["P846", "P10585"]
+found = [
+    { spelling = "Quercus robur", item = "Q165145", identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"], P3151 = ["56133"], P685 = ["38942"] } },
+]
+answer = "matched"
+item = "Q165145"
+taxon_name = "Quercus robur"
+identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] }
+
+[[item]]
+row = "an item with a P225 name is a taxon"
+item = "Q165145"
+rank = "requested"
+properties = ["P846", "P10585"]
+found = "selected"
+ranks = ["species"]
+identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] }
+answer = "taxon"
+taxon_rank = "species"
+taxon_identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] }
+
+[[item]]
+row = "an item without P225 is not a taxon"
+item = "Q42"
+rank = "requested"
+properties = ["P846"]
+found = "outside"
+answer = "not a taxon"
+
+[[item]]
+row = "an item unknown to Wikidata is not found"
+item = "Q999999999999"
+rank = "requested"
+properties = ["P846"]
+found = "absent"
+answer = "not found"
+
+[[details]]
+row = "a property identifier must be P followed by digits"
+properties = ["P846", "taxon"]
+refused = "\"taxon\" is not a Wikidata property identifier"
+
+[[details]]
+row = "a property requested twice is refused"
+properties = ["P846", "P846"]
+refused = "the field \"P846\" is requested twice"
+
+[[names_reply]]
+row = "names through the recorded reply of query.wikidata.org"
+query = "replies/names.rq"
+reply = "replies/names.json"
+recorded = "2026-12-12"
+user_agent = "taxon-names-case-recording/0.1 (https://github.com/commons-research/taxon-names)"
+names = ["Quercus robur", "quercus robur", "Morus", "Ratus norvegicus"]
+rank = "requested"
+properties = ["P846", "P10585"]
+answers = [
+    { answer = "matched", item = "Q165145", taxon_name = "Quercus robur", taxon_rank = "species", identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] } },
+    { answer = "matched", item = "Q165145", taxon_name = "Quercus robur", taxon_rank = "species", identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] } },
+    { answer = "ambiguous", candidates = ["Q44789", "Q1651414"] },
+    { answer = "unmatched" },
+]
+
+[[items_reply]]
+row = "items through the recorded reply of query.wikidata.org"
+query = "replies/items.rq"
+reply = "replies/items.json"
+recorded = "2026-12-12"
+user_agent = "taxon-names-case-recording/0.1 (https://github.com/commons-research/taxon-names)"
+items = ["Q165145", "Q42", "Q999999999999"]
+rank = "requested"
+properties = ["P846", "P10585"]
+answers = [
+    { item = "Q165145", answer = "taxon", taxon_rank = "species", taxon_identifiers = { P846 = ["2878688"], P10585 = ["4R5YN"] } },
+    { item = "Q42", answer = "not a taxon" },
+    { item = "Q999999999999", answer = "not found" },
+]

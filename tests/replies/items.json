@@ -1,0 +1,50 @@
+{
+  "head" : {
+    "vars" : [ "key", "recordCount", "records" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "key" : {
+        "type" : "literal",
+        "value" : "Q42"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "2"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_|Q42,outside,"
+      }
+    }, {
+      "key" : {
+        "type" : "literal",
+        "value" : "Q165145"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "5"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_|Q165145,item,|Q165145,P846,2878688|Q165145,P10585,4R5YN|Q165145,rank,species"
+      }
+    }, {
+      "key" : {
+        "type" : "literal",
+        "value" : "Q999999999999"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "1"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "head" : {
+    "vars" : [ "key", "recordCount", "records" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "key" : {
+        "type" : "literal",
+        "value" : "Morus"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_|Q44789,P846,2984545|Q44789,P10585,5VCQ|Q1651414,P846,2480962|Q1651414,P10585,5VCR|Q44789,item,|Q1651414,item,|Q44789,rank,genus|Q1651414,rank,genus"
+      }
+    }, {
+      "key" : {
+        "type" : "literal",
+        "value" : "Quercus robur"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "5"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_|Q165145,P846,2878688|Q165145,P10585,4R5YN|Q165145,item,|Q165145,rank,species"
+      }
+    }, {
+      "key" : {
+        "type" : "literal",
+        "value" : "Ratus norvegicus"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "1"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_"
+      }
+    }, {
+      "key" : {
+        "type" : "literal",
+        "value" : "quercus robur"
+      },
+      "recordCount" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "1"
+      },
+      "records" : {
+        "type" : "literal",
+        "value" : "_"
+      }
+    } ]
+  }
+}
