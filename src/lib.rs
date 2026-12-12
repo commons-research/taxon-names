@@ -1,5 +1,12 @@
 #![doc = include_str!("../README.md")]
 
+mod details;
+
+pub use details::{
+    Details, ItemAnswer, ItemLookup, NameAnswer, NameLookup, RANK_FIELD, Rank, Taxon,
+};
+pub use wikidata_lookup;
+
 /// The spellings under which a written taxon name is looked up, the trimmed name first.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Spellings<'name> {
