@@ -1,0 +1,101 @@
+name: Consumer checks
+
+"on":
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Each job builds one program that depends on taxon-names against this pull
+# request's code, through a Cargo patch on the block's git URL, and runs that
+# program's tests with every other dependency at its newest compatible version.
+env:
+  TAXON_NAMES_PATCH: patch."https://github.com/commons-research/taxon-names".taxon-names.path="${{ github.workspace }}/taxon-names"
+
+jobs:
+  mapp-db:
+    name: mapp-db
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      HAS_MAPP_DB_TOKEN: ${{ secrets.MAPP_DB_READ_TOKEN != '' }}
+    steps:
+      - name: Skip without the mapp-db read token
+        if: env.HAS_MAPP_DB_TOKEN != 'true'
+        run: |
+          message='Skipped mapp-db. This run has no MAPP_DB_READ_TOKEN, as in pull requests from forks.'
+          printf '::notice::%s\n' "$message"
+          printf -- '- %s\n' "$message" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        with:
+          path: taxon-names
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        with:
+          repository: mapp-metabolomics-unit/mapp-db
+          token: ${{ secrets.MAPP_DB_READ_TOKEN }}
+          path: mapp-db
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        with:
+          toolchain: stable
+
+      - name: Install PostgreSQL development headers
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev
+
+      - name: Resolve dependencies against this pull request
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        working-directory: mapp-db/cli
+        run: cargo update --config "$TAXON_NAMES_PATCH"
+
+      # The taxa tests start their own PostgreSQL container.
+      - name: Run the taxa tests
+        if: env.HAS_MAPP_DB_TOKEN == 'true'
+        working-directory: mapp-db/cli
+        run: cargo test --test taxa --config "$TAXON_NAMES_PATCH"
+
+  cunaguaro:
+    name: cunaguaro
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: taxon-names
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: oolonek/cunaguaro
+          path: cunaguaro
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+
+      - name: Install SQLite and OpenSSL development headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsqlite3-dev libssl-dev pkg-config
+
+      - name: Resolve dependencies against this pull request
+        working-directory: cunaguaro
+        run: cargo update --config "$TAXON_NAMES_PATCH"
+
+      - name: Run the tests
+        working-directory: cunaguaro
+        run: cargo test --release --config "$TAXON_NAMES_PATCH"
